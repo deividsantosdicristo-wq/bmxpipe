@@ -1,0 +1,18 @@
+name: Compilar BMXPipe
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar a pasta mod do AML
+        run: |
+          curl -L -o aml.zip https://github.com/RusJJ/AndroidModLoader/archive/refs/heads/main.zip
+          unzip -q aml.zip
+          cp -r AndroidModLoader-main/mod ./mod
+      - name: Compilar
+        run: $ANDROID_NDK_LATEST_HOME/ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=./Android.mk NDK_APPLICATION_MK=./Application.mk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bmxpipe
+          path: libs/arm64-v8a/libbmxpipe.so￼Enter
